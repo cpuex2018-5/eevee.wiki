@@ -20,13 +20,13 @@
 #### RV32F standard extensionから
 | mnemo   | 命令形式 | 補足など |
 |:-------|:--------|:--------|
-| fadd.s  | `fadd.s    rd, rs1, rs2` | |
-| fsub.s  | `fsub.s    rd, rs1, rs2` | |
-| fmul.s  | `fmul.s    rd, rs1, rs2` | |
-| fdiv.s  | `fdiv.s    rd, rs1, rs2` | |
-| fsqrt.s | `fsqrt.s   rd, rs`       | |
-| fsgnj.s | `fsgnj.s   rd, rs1, rs2` | fmvで使う(fmvを直接実装する方が良い？) |
-| feq.s   | `feq.s     rd, frs1, frs2` | rs1, rs2は浮動小数レジスタでrdは整数レジスタ. fneqでもよい？ |
+| fadd.s  | `fadd.s    frd, frs1, frs2` | |
+| fsub.s  | `fsub.s    frd, frs1, frs2` | |
+| fmul.s  | `fmul.s    frd, frs1, frs2` | |
+| fdiv.s  | `fdiv.s    frd, frs1, frs2` | |
+| fsqrt.s | `fsqrt.s   frd, frs`       | |
+| fsgnj.s | `fsgnj.s   frd, frs1, frs2` | frd <- frs1の符号以外 + frs2の符号 |
+| feq.s   | `feq.s     rd, frs1, frs2` | frs1, frs2は浮動小数レジスタでrdは整数レジスタ |
 | fle.s   | `fle.s     rd, frs1, frs2` | 同上 |
 
 #### eevee original extension
@@ -35,12 +35,12 @@
 
 | mnemo   | 命令形式 | 補足など |
 |:-------|:--------|:--------|
-| finv.s | `finv.s     frd, frs` | frd <- 1.0 / frs |
-| fneg.s | `fneg.s     frd, frs` | frd <- -1.0 * frs |
+| finv.s | `finv.s     frd, frs` | 逆数 |
+| fneg.s | `fneg.s     frd, frs` | 符号反転 |
+| fmv.s  | `fmv.s      frd, frs` | fsgnj.sのエイリアス的な感じにしたほうがいいのか?(fsgnj.sの存在意義がよくわからない) |
 
-* 提案中
+* その他(コンパイラ的にあったらうれしいもの)
 
 | mnemo   | 命令形式 | 補足など |
 |:-------|:--------|:--------|
 | fabs.s | `fabs.s     frd, frs` | レイトレで必要なのでほしい |
-| fneq.s | `fneq.s     rd, frs1, frs2` | 整数レジスタでもbeqよりbneを使っているのでこっちの方が統一感があるかもしれない |
