@@ -20,6 +20,8 @@
 #### RV32F standard extensionから
 | mnemo   | 命令形式 | 補足など |
 |:-------|:--------|:--------|
+| flw     | `flw       frd, offset(rs)` | |
+| fsw     | `fsw       frs, offset(rd)` | |
 | fadd.s  | `fadd.s    frd, frs1, frs2` | |
 | fsub.s  | `fsub.s    frd, frs1, frs2` | |
 | fmul.s  | `fmul.s    frd, frs1, frs2` | |
