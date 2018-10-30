@@ -34,7 +34,22 @@
 
 | mnemo   | 命令形式 | 補足など |
 |:-------|:--------|:--------|
-| finv.s | `finv.s     frd, frs` | 逆数 |
-| fneg.s | `fneg.s     frd, frs` | 符号反転 |
 | fmv.s  | `fmv.s      frd, frs` | |
+| fneg.s | `fneg.s     frd, frs` | 符号反転 |
 | fabs.s | `fabs.s     frd, frs` | レイトレで必要 |
+| finv.s | `finv.s     frd, frs` | 逆数 |
+
+### 命令フォーマット
+#### RV32F standard extension
+マニュアルに準ずる
+
+#### eevee original extension
+
+```
+|32     25|24   20|19    15|14    12|11   7|6     0|
+| 0010000 | 00000 |  rs1   | funct3 |  rd  |1010011|
+| 0010000 | 00000 |  rs1   |  000   |  rd  |1010011| fmv.s
+| 0010000 | 00000 |  rs1   |  001   |  rd  |1010011| fneg.s
+| 0010000 | 00000 |  rs1   |  010   |  rd  |1010011| fabs.s
+| 0010000 | 00000 |  rs1   |  011   |  rd  |1010011| finv.s
+```
