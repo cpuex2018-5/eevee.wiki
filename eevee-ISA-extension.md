@@ -27,21 +27,14 @@
 | fmul.s  | `fmul.s    frd, frs1, frs2` | |
 | fdiv.s  | `fdiv.s    frd, frs1, frs2` | |
 | fsqrt.s | `fsqrt.s   frd, frs`       | |
-| fsgnj.s | `fsgnj.s   frd, frs1, frs2` | frd <- frs1の符号以外 + frs2の符号 (主にfmv.sで使いそう) |
 | feq.s   | `feq.s     rd, frs1, frs2` | frs1, frs2は浮動小数レジスタでrdは整数レジスタ |
 | fle.s   | `fle.s     rd, frs1, frs2` | 同上 |
 
 #### eevee original extension
 
-* 実装済み/実装予定
-
 | mnemo   | 命令形式 | 補足など |
 |:-------|:--------|:--------|
 | finv.s | `finv.s     frd, frs` | 逆数 |
 | fneg.s | `fneg.s     frd, frs` | 符号反転 |
-
-* その他(コンパイラ的にあったらうれしいもの)
-
-| mnemo   | 命令形式 | 補足など |
-|:-------|:--------|:--------|
-| fabs.s | `fabs.s     frd, frs` | レイトレで必要なのでほしい |
+| fmv.s  | `fmv.s      frd, frs` | |
+| fabs.s | `fabs.s     frd, frs` | レイトレで必要 |
