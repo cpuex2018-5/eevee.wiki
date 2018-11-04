@@ -74,4 +74,4 @@
 | Pseudo Instruction | Base Instruction | Meaning |
 |:-------------------|:-----------------|:--------|
 | `b offset` | `bge zero, zero, offset` | Branch unconditionally |
-| `fli frd, label` | `lui t6, label[31:12]` <br> `addi frd, t6, label[11:0]` | Load immediate for float |
+| `fli frd, label` | `lui frd, label[31:12]` <br> `addi frd, frd, label[11:0]` | Load immediate for float |
