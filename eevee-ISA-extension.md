@@ -53,3 +53,25 @@
 | 0010000 | 00000 |  rs1   |  010   |  rd  |1010011| fabs.s
 | 0010000 | 00000 |  rs1   |  011   |  rd  |1010011| finv.s
 ```
+
+## pseudo-instruction
+
+### RISC-V referenceから
+| Pseudo Instruction | Base Instruction | Meaning |
+|:-------------------|:-----------------|:--------|
+| `la rd, symbol` | `auipc rd, symbol[31:12]` <br> `addi rd, rd, symbol[11:0]` | Load symbol |
+| `li rd, imm` | `addi rd, x0, imm` or <br> `lui rd, imm[31:12]` <br> `addi rd, rd, imm[11:0]` | Load immediate |
+| `mv rd, rs` | `addi rd, rs, 0` | Copy registers |
+| `neg rd, rs` | `sub rd, x0, rs` | Two's complement |
+| `bgt rs, rt, offset` | `blt rt, rs, offset` | Branch if greater than |
+| `ble rs, rt, offset` | `bge rt, rs, offset` | Branch if less than |
+| `j offset` | `jal x0, offset` | Jump |
+| `jr rs` | `jalr x0, rs, 0` | Jump register |
+| `ret` | `jalr x0, x1, 0` | Return from subroutine |
+| `call offset` | `auipc x6, offset[31:12]` <br> `jalr x1, x6, offset[11:0]` | Call far-away subroutine |
+
+### eevee original
+| Pseudo Instruction | Base Instruction | Meaning |
+|:-------------------|:-----------------|:--------|
+| `b offset` | `bge zero, zero, offset` | Branch unconditionally |
+| `fli frd, label` | `lui t6, label[31:12]` <br> `flw frd, label[11:0](t6)` | Load immediate for float |
