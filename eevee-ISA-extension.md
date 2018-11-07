@@ -1,5 +1,15 @@
 # eevee ISA extension
 
+## Integer命令
+
+RV32MからMUL, DIVを追加
+
+```
+|31   25|24   20|19   15|14 12|11   7|6     0|
+|0000001|  rs2  |  rs1  | 000 |  rd  |0110011| mul
+|0000001|  rs2  |  rs1  | 100 |  rd  |0110011| div
+```
+
 ## I/O
 ### 動作
 * `w    rs` : `rs`の内容の下位8bitをuartに送信する
