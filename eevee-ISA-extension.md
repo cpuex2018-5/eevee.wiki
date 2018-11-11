@@ -37,8 +37,9 @@ RV32MからMUL, DIVを追加
 | fmul.s  | `fmul.s    frd, frs1, frs2` | |
 | fdiv.s  | `fdiv.s    frd, frs1, frs2` | |
 | fsqrt.s | `fsqrt.s   frd, frs`       | |
-| feq.s   | `feq.s     rd, frs1, frs2` | frs1, frs2は浮動小数レジスタでrdは整数レジスタ |
+| feq.s   | `feq.s     rd, frs1, frs2` | frs1, frs2は浮動小数レジスタでrdは整数レジスタ <br> trueの場合は-1,falseの場合は0を入れる |
 | fle.s   | `fle.s     rd, frs1, frs2` | 同上 |
+| flt.s   | `flt.s .   rd, frs1, frs2` | 同上 |
 
 #### eevee original extension
 
