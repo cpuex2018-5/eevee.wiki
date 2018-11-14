@@ -2,7 +2,7 @@
 
 ## Integer命令
 
-RV32MからMUL, DIVを追加
+~RV32MからMUL, DIVを追加~ シフトで代用することにした
 
 ```
 |31   25|24   20|19   15|14 12|11   7|6     0|
@@ -39,7 +39,7 @@ RV32MからMUL, DIVを追加
 | fsqrt.s | `fsqrt.s   frd, frs`       | |
 | feq.s   | `feq.s     rd, frs1, frs2` | frs1, frs2は浮動小数レジスタでrdは整数レジスタ <br> trueの場合は-1,falseの場合は0を入れる |
 | fle.s   | `fle.s     rd, frs1, frs2` | 同上 |
-| flt.s   | `flt.s .   rd, frs1, frs2` | 同上 |
+| flt.s   | `flt.s     rd, frs1, frs2` | 同上 |
 
 #### eevee original extension
 
