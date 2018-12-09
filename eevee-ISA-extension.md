@@ -76,7 +76,7 @@
 | `neg rd, rs` | `sub rd, x0, rs` | Two's complement |
 | `bgt rs, rt, offset` | `blt rt, rs, offset` | Branch if greater than |
 | `ble rs, rt, offset` | `bge rt, rs, offset` | Branch if less than |
-| `j offset` | `jal x0, offset` | Jump |
+| ~`j offset`~ | ~`jal x0, offset`~ | ~Jump~ **Deprecated jal** |
 | `jr rs` | `jalr x0, rs, 0` | Jump register |
 | `ret` | `jalr x0, x1, 0` | Return from subroutine |
 | `call offset` | `auipc x6, offset[31:12]` <br> `jalr x1, x6, offset[11:0]` | Call far-away subroutine |
